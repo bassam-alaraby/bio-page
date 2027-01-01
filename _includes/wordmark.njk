@@ -1,0 +1,32 @@
+{%- set activeWordmark = wordmarkSpec or glyphs.wordmark %}
+{%- set activeWordmarkLabel = wordmarkLabel or "Change Bassam wordmark rendering" %}
+<button
+  class="sig-wordmark"
+  type="button"
+  data-wordmark
+  data-mode="solid"
+  aria-label="{{ activeWordmarkLabel | escape }}"
+>
+  <svg viewBox="{{ activeWordmark.viewBox }}" fill-rule="evenodd" aria-hidden="true">
+    <defs>
+      <g id="wordmark-type">
+        {%- for letter in activeWordmark.letters %}
+        <path transform="translate({{ letter.x }} 0)" d="{{ glyphs.paths[letter.glyph] }}"></path>
+        {%- endfor %}
+      </g>
+      <pattern id="wordmark-stripes" patternUnits="userSpaceOnUse" width="4" height="4">
+        <rect class="wordmark-stripe" width="4" height="2"></rect>
+      </pattern>
+    </defs>
+    {%- for i in range(0, 9) %}
+    {%- set step = 9 - i %}
+    <use
+      class="wordmark-layer"
+      style="--depth: {{ step }}"
+      href="#wordmark-type"
+      transform="translate({{ (step * 1.45) | round(2) }} {{ (step * 1.7) | round(2) }})"
+    ></use>
+    {%- endfor %}
+    <use id="wordmark-front" href="#wordmark-type" fill="currentColor" stroke="currentColor"></use>
+  </svg>
+</button>

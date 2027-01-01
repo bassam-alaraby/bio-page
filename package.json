@@ -6,10 +6,12 @@
   "scripts": {
     "build": "eleventy",
     "dev": "eleventy --serve",
-    "test": "npm run build && node --test \"test/**/*.test.mjs\""
+    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
+    "sync": "node scripts/sync-portfolio.cjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.7",
-    "html-validate": "^11.17.0"
+    "html-validate": "^11.17.0",
+    "htmlparser2": "^7.2.0"
   }
 }

@@ -1,4 +1,4 @@
-# BASSAM.SYS — Bio Page
+## Bassam Al-Araby — Links
 
 Personal link-in-bio page built with Eleventy from an HTML template, CSS, and JavaScript.
 
@@ -18,6 +18,22 @@ trigger a rebuild and browser reload automatically. `_site/` is generated output
 Page content is edited through Pages CMS (`.pages.yml`), which writes `_data/site.json` and
 uploads media to `assets/images/` and `assets/meta/`.
 
+## Portfolio sync
+
+Click **Sync portfolio** in the Pages CMS sidebar to refresh the published
+portfolio data. No content change or save is needed. Save any edits you want
+included first. Check the run in Actions and click the same button to retry.
+Normal saves deploy without syncing. There is no scheduled refresh.
+
+You can also run **Deploy to GitHub Pages** manually on `main` with the optional
+payload left blank, or run `npm run sync` locally.
+
+The sync reads the first published project, downloads its JPEG preview and
+updates the CV URL and availability. After tests pass, the Actions bot commits
+changed snapshot files to `main` using the workflow token. This requires write
+access to the branch. Ordinary code pushes deploy the saved snapshot without
+fetching the portfolio. A failed refresh stops deployment.
+
 ## How the site is built and deployed
 
 Nothing is published from the repository root. Every deploy regenerates `_site/` from source, and
@@ -33,9 +49,9 @@ index.html, _data/site.json, style.css, script.js, assets/
   GitHub Pages → links.bassamalaraby.me
 ```
 
-**1. Trigger.** A push to `main` starts the deploy workflow in `.github/workflows/`.
+**1. Trigger.** A push to `main` or a manual run starts the deploy workflow in `.github/workflows/`.
 
-**2. Build.** On Ubuntu with Node 22, CI runs `npm ci` then `npm test`. Eleventy reads `.eleventy.js`
+**2. Build.** On Ubuntu with Node 22, CI runs `npm ci`, refreshes the snapshot when requested and runs `npm test`. Eleventy reads `.eleventy.js`
 and copies `assets/`, `style.css`, `script.js`, and `CNAME` to `_site/` verbatim, then renders
 `index.html` with `_data/site.json` as `site`.
 
@@ -51,14 +67,17 @@ site to `links.bassamalaraby.me`.
 ```
 Bio Page
 ├── _data/
+│   ├── glyphs.json        # BA and BASSAM geometry
 │   └── site.json          # page content (Pages CMS writes this)
 │
+├── _includes/             # SVG templates
 ├── assets/
+│   ├── fonts/
 │   ├── images/
-│   │   └── avatar.jpg
+│   │   └── featured.jpg
 │   │
 │   └── meta/
-│       ├── og-image.jpg
+│       ├── links.jpg
 │       └── favicons/
 │
 ├── test/

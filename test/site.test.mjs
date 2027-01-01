@@ -45,7 +45,7 @@ test("the build generated the page and its passthrough assets", () => {
   for (const file of ["index.html", "style.css", "script.js", "CNAME"]) {
     assert.ok(exists(file), `missing ${file} in _site`);
   }
-  assert.ok(exists(siteData.media.avatar), `avatar ${siteData.media.avatar} missing in _site`);
+  assert.ok(exists(siteData.featured.image), `preview ${siteData.featured.image} missing in _site`);
   assert.ok(exists(siteData.og.image), `og image ${siteData.og.image} missing in _site`);
 });
 
@@ -95,9 +95,10 @@ const siteFields = {
   jobTitle: true,
   og: { description: true, image: true, imageAlt: true },
   links: { email: true, portfolio: true, projects: true, github: true, linkedin: true, facebook: true, instagram: true },
-  media: { cv: true, avatar: true },
-  profile: { heading: true, bio: true, avatarAlt: true },
-  routes: { method: true, path: true, label: true, status: true, link: true, active: true },
+  media: { cv: true },
+  profile: { heading: true, bio: true, availability: true },
+  routes: { label: true, link: true },
+  featured: { title: true, summary: true, url: true, image: true, alt: true, width: true, height: true },
   socials: true,
 };
 
@@ -126,4 +127,23 @@ test("no phone numbers or WhatsApp links in the output", () => {
 
 test("no download attribute in the output", () => {
   assert.doesNotMatch(html(), /\bdownload\b/i, "output contains a download attribute");
+});
+
+test("main destinations and the featured project are direct links without JavaScript", () => {
+  const page = html();
+  const routes = page.match(/<nav class="routes"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const destinations = [...routes.matchAll(/href="([^"#]+)"/g)].map((match) => match[1]);
+  const links = { ...siteData.links, cv: siteData.media.cv, email: 'mailto:' + siteData.links.email };
+  assert.deepEqual(destinations, siteData.routes.map(({ link }) => links[link]));
+  assert.ok(page.includes('href="' + siteData.featured.url + '"'));
+  assert.ok(page.includes('src="' + siteData.featured.image + '"'));
+});
+
+test("View CV opens the PDF in a new tab with the same outbound arrow as the other links", () => {
+  const links = [...html().matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+  const cv = links.find(([, attrs]) => attrs.includes(`href="${siteData.media.cv}"`));
+  assert.ok(cv);
+  assert.match(cv[1], /target="_blank"/);
+  assert.match(cv[2], /class="outbound-arrow"[^>]*>↗</);
+  assert.doesNotMatch(cv[2], /↓/);
 });

@@ -1,7 +1,7 @@
 actions:
   - name: sync-portfolio
     label: Sync portfolio
-    workflow: deploy.yml
+    workflow: sync.yml
     confirm: false
 
 media:

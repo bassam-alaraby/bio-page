@@ -25,14 +25,16 @@ portfolio data. No content change or save is needed. Save any edits you want
 included first. Check the run in Actions and click the same button to retry.
 Normal saves deploy without syncing. There is no scheduled refresh.
 
-You can also run **Deploy to GitHub Pages** manually on `main` with the optional
+You can also run **Sync Portfolio** manually on `main` with the optional
 payload left blank, or run `npm run sync` locally.
 
 The sync reads the first published project, downloads its JPEG preview and
-updates the CV URL and availability. After tests pass, the Actions bot commits
-changed snapshot files to `main` using the workflow token. This requires write
-access to the branch. Ordinary code pushes deploy the saved snapshot without
-fetching the portfolio. A failed refresh stops deployment.
+updates the CV URL and availability. If the snapshot is unchanged, the workflow
+exits without a commit, build or deployment. Otherwise the bot commits the changed
+snapshot files on `main` and explicitly dispatches `deploy.yml`.
+The workflow token needs write access to contents and Actions. Pushes made with
+this token do not trigger another push workflow. If dispatch fails after the
+push, run **Deploy to GitHub Pages** manually to publish the saved snapshot.
 
 ## How the site is built and deployed
 
@@ -51,7 +53,7 @@ index.html, _data/site.json, style.css, script.js, assets/
 
 **1. Trigger.** A push to `main` or a manual run starts the deploy workflow in `.github/workflows/`.
 
-**2. Build.** On Ubuntu with Node 22, CI runs `npm ci`, refreshes the snapshot when requested and runs `npm test`. Eleventy reads `.eleventy.js`
+**2. Build.** On Ubuntu with Node 22, CI runs `npm ci` and `npm test`. Eleventy reads `.eleventy.js`
 and copies `assets/`, `style.css`, `script.js`, and `CNAME` to `_site/` verbatim, then renders
 `index.html` with `_data/site.json` as `site`.
 

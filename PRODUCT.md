@@ -9,5 +9,5 @@ LinkedIn, Facebook and Instagram accessible. Share the canonical URL through nat
 sharing, clipboard copy or manual copy. All destinations must work without JavaScript.
 
 Eleventy renders static HTML for GitHub Pages. Edit profile information and link labels through Pages CMS or _data/site.json.
-The published portfolio supplies the first project, availability and CV when the Sync portfolio action runs in Pages CMS or the workflow runs manually. Keep the site free
+The published portfolio supplies the first project, availability and CV when the Sync portfolio action runs in Pages CMS or Sync Portfolio runs manually. Keep the site free
 of analytics, third-party font requests and loading screens.
